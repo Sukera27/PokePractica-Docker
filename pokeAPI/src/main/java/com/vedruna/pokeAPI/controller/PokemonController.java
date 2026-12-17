@@ -48,7 +48,7 @@ public class PokemonController {
     public ResponseEntity<List<PokemonDto>> getAllPokemons() {
         return ResponseEntity.status(HttpStatus.OK).body(pokemonService.getAllPokemons().stream().map(pokemonConverter::convertToDto).collect(Collectors.toList()));
     }
-
+    // ---------- Pokemon CRUD ----------
     @GetMapping ("/{pokemonId}")
     public ResponseEntity<PokemonDto> getPokemonById(@PathVariable Long pokemonId) {
         return ResponseEntity.status(HttpStatus.OK).body(pokemonConverter.convertToDto(pokemonService.getPokemonById(pokemonId)));
